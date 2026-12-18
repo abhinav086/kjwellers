@@ -1,0 +1,25 @@
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(18px, 4vw, 56px);
+  flex-wrap: wrap;
+  margin-bottom: clamp(28px, 4vw, 54px);
+}
+.sec-head__text {
+  max-width: min(100%, 420px);
+  min-width: 0;
+}
+.sec-head__text .micro {
+  margin-bottom: 14px;
+}
+.sec-head__note {
+  margin-top: 14px;
+  max-width: 48ch;
+}
+.sec-head__aside {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

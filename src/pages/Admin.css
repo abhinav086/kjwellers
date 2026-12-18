@@ -1,0 +1,116 @@
+/* The staff rate-board screen. Same palette as the shop, plainer furniture —
+   this is a working tool, not a shop window. */
+
+.admin__narrow {
+  max-width: 440px;
+}
+
+.admin__card {
+  background: var(--card);
+  border: 1px solid rgba(42, 36, 28, 0.1);
+  padding: clamp(20px, 4vw, 30px);
+  margin-bottom: 20px;
+}
+
+.admin__h {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  margin: 0 0 20px;
+}
+
+.admin__lock {
+  margin: 0 0 20px;
+  color: var(--gold);
+}
+.admin__lock svg {
+  width: 26px;
+  height: 26px;
+}
+
+.admin__grid {
+  display: grid;
+  gap: 0 22px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.admin__date {
+  max-width: 230px;
+}
+
+.admin__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.admin__meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--stone);
+}
+
+.admin__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.admin__msg {
+  margin: 0 0 18px;
+  padding: 12px 15px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.admin__msg svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin-top: 2px;
+}
+.admin__msg--bad {
+  background: rgba(155, 44, 44, 0.07);
+  color: #8e2a2a;
+  display: block;
+}
+.admin__msg--ok {
+  background: rgba(47, 107, 67, 0.08);
+  color: #2b6340;
+}
+
+.admin__errs {
+  display: block;
+  margin-top: 8px;
+}
+.admin__errs span {
+  display: block;
+  font-size: 0.8125rem;
+  opacity: 0.9;
+}
+.admin__errs span + span {
+  margin-top: 3px;
+}
+
+.admin__hint {
+  margin: 16px 0 0;
+  font-size: 0.75rem;
+  color: var(--stone);
+  text-align: center;
+  word-break: break-all;
+}
+
+/* The sign-in card keeps its own rhythm — the shared .field margin is for
+   wide forms, and looks loose in a 440px column. */
+.admin__narrow .field {
+  margin-bottom: 16px;
+}

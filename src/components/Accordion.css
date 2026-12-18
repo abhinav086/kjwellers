@@ -1,0 +1,44 @@
+.acc {
+  border-top: 1px solid var(--rule);
+}
+.acc__item {
+  border-bottom: 1px solid var(--rule);
+}
+.acc__h {
+  margin: 0;
+  font-family: var(--sans);
+}
+.acc__btn {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  text-align: left;
+  font: 500 var(--fs-micro) / 1.6 var(--sans);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.25s var(--ease);
+}
+.acc__btn:hover {
+  color: var(--gold-ink);
+}
+.acc__btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--gold-dp);
+}
+.acc__panel {
+  padding: 0 0 22px;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  line-height: 1.72;
+  max-width: 64ch;
+}
+.acc__panel p + p {
+  margin-top: 12px;
+}

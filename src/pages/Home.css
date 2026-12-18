@@ -1,0 +1,191 @@
+.rail__all {
+  margin-right: 6px;
+}
+
+.heritage {
+  background: var(--sand);
+  border-block: 1px solid var(--rule);
+}
+
+.journal-section {
+  background: var(--card);
+  border-block: 1px solid var(--rule);
+}
+
+.quotes-section {
+  background: var(--sand);
+  border-bottom: 1px solid var(--rule);
+}
+
+.home__ribbon {
+  margin-top: clamp(38px, 5vw, 64px);
+  padding-top: clamp(26px, 3vw, 40px);
+  border-top: 1px solid var(--rule-gold);
+}
+.ribbon svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-dp);
+  flex: none;
+}
+.ribbon span {
+  gap: 10px;
+}
+.ribbon span + span {
+  gap: 10px;
+}
+.ribbon span + span::before {
+  margin-right: 16px;
+}
+
+/* ---------------------------------------------------------------------------
+   Folded in from the old Our Story page: the heritage timeline, the founder's
+   pull quote and the values grid.
+   --------------------------------------------------------------------------- */
+
+#heritage .timeline-layout {
+  margin-top: clamp(48px, 7vw, 100px);
+  padding-top: clamp(40px, 5vw, 72px);
+  border-top: 1px solid var(--rule-gold);
+}
+
+.timeline-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(30px, 4vw, 80px);
+  align-items: start;
+}
+.timeline-layout .sec-head {
+  margin-bottom: 0;
+  position: sticky;
+  top: 118px;
+  display: block;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: clamp(34px, 4.4vw, 58px);
+  padding-left: 34px;
+  list-style: none;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--gold) 0%,
+    var(--rule-gold) 62%,
+    rgba(201, 150, 47, 0) 100%
+  );
+}
+.tl {
+  position: relative;
+}
+.tl::before {
+  content: '';
+  position: absolute;
+  left: -34px;
+  top: 11px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--sand);
+  border: 1px solid var(--gold);
+}
+.tl__year {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 2.6vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--gold-ink);
+  letter-spacing: -0.01em;
+}
+.tl h3 {
+  margin: 10px 0;
+}
+.tl p {
+  color: var(--ink-soft);
+  max-width: 60ch;
+}
+
+.pullquote-band {
+  text-align: center;
+}
+.pullquote {
+  margin: 0 auto;
+  max-width: min(100%, 680px);
+}
+.pullquote blockquote {
+  margin: 0;
+}
+.pullquote blockquote p {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(1.65rem, 3.2vw + 0.4rem, 3rem);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: #fbf7f0;
+}
+.pullquote figcaption {
+  margin-top: clamp(20px, 2.6vw, 32px);
+  font: 500 var(--fs-micro) / 1.7 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+}
+
+.values {
+  display: grid;
+  gap: clamp(18px, 2.4vw, 32px);
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+}
+.value {
+  padding-top: 20px;
+  border-top: 1px solid var(--rule-gold);
+}
+.value svg {
+  width: 25px;
+  height: 25px;
+  color: var(--gold-dp);
+  margin-bottom: 16px;
+}
+.value h3 {
+  font-size: 1.25rem;
+  margin-bottom: 9px;
+}
+.value p {
+  font-size: 0.9375rem;
+  color: var(--stone);
+  line-height: 1.68;
+}
+
+@media (max-width: 879px) {
+  .timeline-layout {
+    grid-template-columns: 1fr;
+  }
+  .timeline-layout .sec-head {
+    position: static;
+    margin-bottom: clamp(26px, 4vw, 48px);
+  }
+  .values {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 479px) {
+  .values {
+    grid-template-columns: 1fr;
+  }
+  .timeline {
+    padding-left: 28px;
+  }
+  .tl::before {
+    left: -28px;
+  }
+}

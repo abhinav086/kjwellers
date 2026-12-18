@@ -1,0 +1,43 @@
+.news {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(26px, 4vw, 70px);
+  align-items: start;
+}
+.news .micro {
+  margin-bottom: 14px;
+}
+.news__lead {
+  margin-top: 18px;
+  max-width: 44ch;
+}
+.news__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+}
+.news__form .field {
+  flex: 1 1 230px;
+  min-width: 0;
+}
+.news__submit {
+  margin-top: 26px;
+  flex: 0 0 auto;
+}
+.news__note {
+  margin-top: 14px;
+  max-width: 46ch;
+}
+
+@media (max-width: 839px) {
+  .news {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 399px) {
+  .news__submit {
+    width: 100%;
+    margin-top: 0;
+  }
+}

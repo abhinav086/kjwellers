@@ -1,0 +1,43 @@
+.phero {
+  background: var(--sand);
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  isolation: isolate;
+}
+.phero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--jali);
+  background-size: 46px 46px;
+  opacity: 0.055;
+}
+.phero__in {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(32px, 5vw, 76px) clamp(30px, 4.4vw, 64px);
+}
+.phero .micro {
+  margin-bottom: 16px;
+}
+.phero h1 {
+  font-size: clamp(2.3rem, 5.2vw + 0.4rem, 4.25rem);
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+}
+.phero .lead {
+  max-width: 58ch;
+  margin-top: 18px;
+}
+.phero--dark {
+  background: var(--espresso);
+  border-bottom-color: var(--rule-dark);
+}
+.phero--dark .crumbs {
+  color: rgba(239, 231, 218, 0.6);
+}
+.phero--dark .crumbs [aria-current] {
+  color: var(--gold-lt);
+}

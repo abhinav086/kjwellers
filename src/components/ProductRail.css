@@ -1,0 +1,39 @@
+.rail__nav {
+  display: flex;
+  gap: 10px;
+}
+
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(214px, 26%);
+  gap: clamp(14px, 2vw, 30px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--gutter);
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+.rail > li {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.rail::-webkit-scrollbar {
+  height: 3px;
+}
+.rail::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+}
+.rail::-webkit-scrollbar-track {
+  background: var(--rule);
+}
+
+@media (max-width: 599px) {
+  .rail {
+    grid-auto-columns: minmax(196px, 72%);
+  }
+}

@@ -1,0 +1,80 @@
+/* A thin line of figures under the claims strip. Quiet enough to ignore,
+   precise enough to trust. */
+
+.rates {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding-top: 9px;
+  margin-top: 9px;
+  border-top: 1px solid rgba(232, 200, 125, 0.16);
+}
+
+.rates__label,
+.rates__note {
+  margin: 0;
+}
+
+.rates__label {
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  white-space: nowrap;
+}
+
+.rates__date {
+  margin-left: 9px;
+  color: rgba(247, 243, 236, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.rates__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rates__item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.rates__k {
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+}
+
+.rates__v {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.rates__u {
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 236, 0.4);
+}
+
+.rates__note {
+  font-size: 0.625rem;
+  color: rgba(247, 243, 236, 0.38);
+  margin-left: auto;
+}
+
+@media (max-width: 860px) {
+  .rates__note {
+    display: none; /* the same sentence sits on the home-page board */
+  }
+}

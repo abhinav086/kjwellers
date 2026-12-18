@@ -1,0 +1,217 @@
+.contact-hero img {
+  width: 100%;
+  height: clamp(220px, 34vw, 420px);
+  object-fit: cover;
+  background: var(--espresso);
+}
+
+.contact-cards {
+  display: grid;
+  gap: clamp(16px, 2vw, 26px);
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+}
+.ccard {
+  height: 100%;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  padding: clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+  transition:
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+.ccard:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+.ccard svg {
+  width: 24px;
+  height: 24px;
+  color: var(--gold-dp);
+  margin-bottom: 4px;
+}
+.ccard b {
+  font: 500 var(--fs-micro) / 1 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.ccard strong {
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+}
+.ccard span {
+  font-size: 0.875rem;
+  color: var(--stone);
+  line-height: 1.62;
+}
+
+/* --- where we are --- */
+.where {
+  display: grid;
+  gap: clamp(28px, 4vw, 64px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+}
+.where .micro {
+  margin-bottom: 14px;
+}
+.where__address {
+  font-style: normal;
+  margin-top: 20px;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+.where__sub {
+  margin-top: 34px;
+  margin-bottom: 10px;
+}
+.where__note {
+  margin-top: 24px;
+}
+
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+}
+.hours th,
+.hours td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.hours th {
+  text-align: left;
+  font: 400 0.9375rem / 1.5 var(--sans);
+  color: var(--ink);
+}
+.hours td {
+  text-align: right;
+  font-size: 0.9375rem;
+  color: var(--stone);
+  font-variant-numeric: tabular-nums;
+}
+.hours tr.is-today th,
+.hours tr.is-today td {
+  color: var(--gold-ink);
+  font-weight: 500;
+}
+
+.map {
+  position: relative;
+  border: 1px solid var(--rule);
+  background: var(--sand);
+}
+.map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 44vw, 460px);
+  border: 0;
+  filter: saturate(0.74) contrast(1.02);
+}
+.map__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(16px, 2vw, 24px);
+  border-top: 1px solid var(--rule);
+  background: var(--card);
+}
+.map__bar address {
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--stone);
+}
+
+/* --- appointment form --- */
+.appointment {
+  display: grid;
+  gap: clamp(28px, 4vw, 64px);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+}
+.appointment__intro .micro {
+  margin-bottom: 14px;
+}
+.appointment__intro .lead {
+  margin-top: 18px;
+}
+.appointment__aside {
+  margin-top: 18px;
+  font-size: 0.9375rem;
+}
+.appointment__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 14px;
+}
+
+.faq {
+  max-width: 860px;
+}
+
+@media (max-width: 839px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+  .where,
+  .appointment {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- meet the family, folded in from the old Our Story page --- */
+.family {
+  display: grid;
+  gap: clamp(20px, 3vw, 38px);
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+}
+.person__media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: var(--sand);
+}
+.person__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.person h3 {
+  margin: 16px 0 4px;
+  font-size: 1.3rem;
+}
+.person__role {
+  font: 400 10px / 1.6 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.person p:last-child {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  color: var(--stone);
+  line-height: 1.68;
+}
+.family__note {
+  margin-top: clamp(28px, 3.4vw, 44px);
+  max-width: 72ch;
+}
+
+@media (max-width: 779px) {
+  .family {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}

@@ -1,0 +1,107 @@
+/* The rate board — an espresso panel with gold figures, the way a shop's own
+   board reads across the counter. */
+
+.rboard__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(232, 200, 125, 0.22);
+}
+
+.rboard__eyebrow {
+  color: var(--gold-lt);
+  margin: 0;
+}
+
+.rboard__h {
+  margin: 6px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.rboard__note {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: rgba(247, 243, 236, 0.6);
+}
+
+.rboard__cols {
+  display: grid;
+  gap: 10px 56px;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  margin-top: 30px;
+}
+
+.rboard__ch {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  margin: 0 0 6px;
+}
+
+.rboard__list {
+  margin: 0;
+}
+
+.rboard__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(247, 243, 236, 0.09);
+}
+.rboard__row:last-child {
+  border-bottom: 0;
+}
+
+.rboard__row dt {
+  font-size: 0.9375rem;
+  color: rgba(247, 243, 236, 0.82);
+}
+
+.rboard__row dd {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.rboard__v {
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  color: var(--gold-lt);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.rboard__u {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 236, 0.45);
+}
+
+.rboard__cta {
+  margin: 34px 0 0;
+}
+
+@media (max-width: 600px) {
+  .rboard__head {
+    align-items: flex-start;
+  }
+  .rboard__v {
+    font-size: 1.25rem;
+  }
+  .rboard__cols {
+    gap: 4px 0;
+  }
+}
