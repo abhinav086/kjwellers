@@ -1,17 +1,15 @@
-/* The rate board shown on the website.
-   ==================================================================
-   THIS IS THE ONE PLACE TO EDIT THE RATES THE WEBSITE DISPLAYS.
-   Change the numbers below, then rebuild and deploy. The site makes
-   no network call for these — nothing to be running, nothing to fail.
-   ==================================================================
+/* Fallback rates — what the board shows when the API cannot be reached.
 
-   The backend API (backend/) holds its own copy for the WhatsApp bot
-   and is updated separately through the admin screen. The two are
-   deliberately independent: the shop window never goes blank because
-   a server is down. Keep them in step by hand.
+   The website normally reads live figures from the backend, updated from the
+   admin screen. These exist so the board still shows something sensible if the
+   API is down, slow, or the build is opened straight from a file. An empty
+   rate board in a jeweller's window reads as broken.
 
-   `gold_unit` is not part of the API contract, but the board needs it
-   so a figure never appears without saying what it is a price for. */
+   Worth refreshing now and then so the fallback is never wildly stale, but
+   day to day the shop changes rates on the admin screen, not here.
+
+   `gold_unit` under jewellery is not part of the public API contract, so the
+   board always takes it from here. */
 export const RATES = {
   date: '17/12/2026',
 

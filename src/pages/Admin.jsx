@@ -1,14 +1,13 @@
 /* The shop's own screen: sign in, then set the day's gold and silver rates.
    Not a customer page — it talks to the backend/ rate-board API.
 
-   What this feeds: the API that the WhatsApp bot reads. It does NOT change the
-   board on the website — those figures are hardcoded in src/data/rates.js and
-   ship with the build. Saying so on screen matters, or the shop will update
-   here, look at the home page, and think the save failed. */
+   One save feeds both: the website reads the same API, and the WhatsApp bot
+   reads it too. */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Icon from '../components/Icon'
 import PageHero from '../components/PageHero'
 import usePageMeta from '../hooks/usePageMeta'
+import useRates from '../hooks/useRates'
 import { ApiError, adminToken, API_URL, getRates, getRateSchema, loginAdmin, saveRates } from '../lib/api'
 import { STORE } from '../data/store'
 import './Admin.css'
@@ -37,6 +36,8 @@ export default function Admin() {
     `Rate board — ${STORE.name}`,
     'Staff only. Sign in to update the day’s gold and silver rates.',
   )
+
+  const { refresh: refreshPublicRates } = useRates()
 
   const [token, setToken] = useState(() => adminToken.get())
   const [schema, setSchema] = useState(null)
@@ -140,6 +141,9 @@ export default function Admin() {
       const result = await saveRates(payload)
       setMeta({ updatedAt: result.updatedAt, updatedBy: result.updatedBy })
       setSaved(true)
+      /* Push the new figures into the board the customer sees straight away,
+         rather than when the API's 60-second cache expires. */
+      refreshPublicRates({ fresh: true })
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         signOut()
@@ -320,8 +324,8 @@ export default function Admin() {
 
               {saved ? (
                 <p className="admin__msg admin__msg--ok" role="status">
-                  <Icon name="check" /> Saved to the API. The WhatsApp bot will read these.
-                  The website’s own board is set in the code and is unchanged.
+                  <Icon name="check" /> Rates saved. The website and the WhatsApp bot
+                  now show these figures.
                 </p>
               ) : null}
 
