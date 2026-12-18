@@ -1,41 +1,23 @@
-/* The day's metal rates, fetched once per page load from the backend/ API and
-   shared by everything that shows them.
+/* The day's metal rates, shared by everything on the site that shows them.
 
-   If the API cannot be reached — it is not running, the static build was opened
-   from a file, the shop has not deployed it yet — the status becomes
-   'unavailable' and every rate display simply renders nothing. A customer must
-   never see a broken rate board. */
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { getRates } from '../lib/api'
+   These come straight from src/data/rates.js — a plain file in the build, not
+   a network call. The rate board is the first thing a customer sees, so it must
+   never depend on a server being awake. Edit the numbers there and redeploy.
+
+   The backend API keeps its own copy for the WhatsApp bot; the admin screen
+   writes to that, not to this. */
+import { useMemo } from 'react'
+import { RATES } from '../data/rates'
 import { RatesContext } from './rates-context'
 
 export function RatesProvider({ children }) {
-  const [rates, setRates] = useState(null)
-  const [status, setStatus] = useState('loading')
-
-  /* `fresh` bypasses the API's 60-second cache header — used straight after an
-     admin saves, so the new figures show immediately rather than a minute late. */
-  const refresh = useCallback(async ({ fresh = false } = {}) => {
-    try {
-      const data = await getRates({ fresh })
-      setRates(data)
-      setStatus('ready')
-      return data
-    } catch {
-      setStatus('unavailable')
-      return null
-    }
-  }, [])
-
-  useEffect(() => {
-    async function load() {
-      await refresh()
-    }
-    load()
-  }, [refresh])
-
-  const value = useMemo(() => ({ rates, status, refresh }), [rates, status, refresh])
+  /* Status is always 'ready': the data ships with the page, so the
+     'loading' and 'unavailable' branches in the displays never fire.
+     `refresh` stays on the contract so callers need no special case. */
+  const value = useMemo(
+    () => ({ rates: RATES, status: 'ready', refresh: async () => RATES }),
+    [],
+  )
 
   return <RatesContext.Provider value={value}>{children}</RatesContext.Provider>
 }
-
